@@ -1,0 +1,31 @@
+name: Cloud AI Evaluation Release Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  cloud-ai-eval-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run 7-Day Cloud AI Evaluation Suites & Gate
+        run: |
+          chmod +x run_all.sh
+          ./run_all.sh
+
+      - name: Upload Gate Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cloud-ai-eval-gate-report
+          path: gate-report.json

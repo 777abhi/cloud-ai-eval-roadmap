@@ -1,0 +1,30 @@
+trigger:
+  branches:
+    include:
+      - main
+
+pr:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: '3.12'
+    displayName: 'Use Python 3.12'
+
+  - script: |
+      chmod +x run_all.sh
+      ./run_all.sh
+    displayName: 'Run Cloud AI Evaluation Suites (Days 1-7)'
+
+  - task: PublishBuildArtifacts@1
+    condition: always()
+    inputs:
+      PathtoPublish: 'gate-report.json'
+      ArtifactName: 'cloud-ai-eval-gate-report'
+    displayName: 'Publish Gate Report Artifact'

@@ -1,0 +1,15 @@
+{
+  "name": "cloud-ai-eval-roadmap",
+  "private": true,
+  "scripts": {
+    "test": "./run_all.sh",
+    "test:day1": "PYTHONPATH=. python3 -m unittest discover -s day-1-endpoints-rbac",
+    "test:day2": "PYTHONPATH=. python3 -m unittest discover -s day-2-eval-harness-judge",
+    "test:day3": "PYTHONPATH=. python3 -m unittest discover -s day-3-content-safety",
+    "test:day4": "PYTHONPATH=. python3 -m unittest discover -s day-4-hybrid-vector-rag",
+    "test:day5": "PYTHONPATH=. python3 -m unittest discover -s day-5-prompt-lineage",
+    "test:day6": "PYTHONPATH=. python3 -m unittest discover -s day-6-genai-telemetry",
+    "test:day7": "PYTHONPATH=. python3 -m unittest discover -s day-7-ci-release-gate && python3 day-7-ci-release-gate/gate.py",
+    "gate": "python3 day-7-ci-release-gate/gate.py"
+  }
+}
